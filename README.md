@@ -1,2 +1,2 @@
 # Manya-Mehta-smart-farming-assistant-2013146-
-An interactive Python and Streamlit application promoting conscious shopping through estimated carbon footprint tracking, greener alternatives, monthly insights and eco-friendly achievements.
+AI-powered Smart Farming Assistant for farmers in India, Ghana and Canada. Built with Streamlit and the Gemini API, with region-specific advice and a reason for every suggestion.
