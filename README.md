@@ -4,7 +4,7 @@ A Streamlit web app that gives farmers in **India, Ghana and Canada** simple, re
 
 **Live app:** `PASTE YOUR STREAMLIT URL HERE`
 **Course:** Generative AI - FA 2 (Web App Building, API Integration, Deployment)
-**Team / Student:** `YOUR NAME`
+**Team / Student:** `Manya Dhwaneet Mehta`
 
 ---
 
