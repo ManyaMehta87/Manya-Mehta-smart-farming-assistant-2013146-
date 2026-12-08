@@ -4,7 +4,7 @@ A Streamlit web app that gives farmers in **India, Ghana and Canada** simple, re
 
 **Live app:** `PASTE YOUR STREAMLIT URL HERE`
 **Course:** Generative AI - FA 2 (Web App Building, API Integration, Deployment)
-**Team / Student:** `Manya Dhwaneet Mehta`
+**Team / Student:** `YOUR NAME`
 
 ---
 
@@ -16,7 +16,8 @@ A Streamlit web app that gives farmers in **India, Ghana and Canada** simple, re
    - numbered suggestions, each with **What to do / Why / When**
    - "Watch out for" risks
    - who to confirm the advice with (local extension officer, ministry, etc.)
-4. The farmer can download the advice and submit the **feedback checklist**.
+4. A 3D mascot, **Sprout** (built with three.js), reacts to what the app is doing: waiting, thinking, celebrating. Tapping it gives a farming tip.
+   Colourful animated advice cards, one-tap example farms, a download button and the **feedback checklist** complete the interface.
 5. A **Usage and feedback** tab shows request counts, success rate, response time and checklist pass rates.
 
 ## Screenshots
