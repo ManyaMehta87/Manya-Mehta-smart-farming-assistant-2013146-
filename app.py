@@ -12,6 +12,7 @@ import html
 import json
 import os
 import time
+import urllib.parse
 from datetime import datetime
 from pathlib import Path
 
@@ -266,6 +267,44 @@ button[kind="primaryFormSubmit"], button[data-testid="stBaseButton-primaryFormSu
 .watch { background: #fff1ec; border-left: 8px solid #ff8a65; border-radius: 18px; padding: 12px 18px; margin: 14px 0 10px; color: #5a2a1a; }
 .watch ul { margin: 6px 0 0 18px; padding: 0; }
 .verify { background: #e8f6ff; border-left: 8px solid #4aa8e0; border-radius: 18px; padding: 12px 18px; color: #12425e; }
+
+.hero-hint { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 700; background: rgba(255,255,255,.24); border: 1px solid rgba(255,255,255,.6); color: #fff; }
+.st-key-country_cards .stButton { width: 100%; }
+.st-key-country_cards .stButton button { width: 100%; min-height: 96px; border-radius: 24px; border: 3px solid #b4e08f; background: #fff;
+  box-shadow: 0 8px 18px rgba(31,93,51,.10); }
+.st-key-country_cards .stButton button p { font-family: 'Baloo 2', cursive; font-size: 1.4rem; font-weight: 800; margin: 0; color: #1f5d33; }
+.st-key-country_cards .stButton button:hover { transform: translateY(-5px) scale(1.04); box-shadow: 0 16px 28px rgba(46,158,79,.28); }
+.st-key-country_cards button[kind="primary"], .st-key-country_cards button[data-testid="stBaseButton-primary"] { border: none; box-shadow: 0 12px 26px rgba(31,93,51,.32); }
+.st-key-country_cards button[kind="primary"] p, .st-key-country_cards button[data-testid="stBaseButton-primary"] p { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.st-key-country_cards [data-testid="stColumn"]:nth-child(1) button[kind="primary"], .st-key-country_cards div[data-testid="column"]:nth-child(1) button[kind="primary"] { background: linear-gradient(135deg, #ff9933, #138808); }
+.st-key-country_cards [data-testid="stColumn"]:nth-child(2) button[kind="primary"], .st-key-country_cards div[data-testid="column"]:nth-child(2) button[kind="primary"] { background: linear-gradient(135deg, #ce1126, #fcd116 55%, #006b3f); }
+.st-key-country_cards [data-testid="stColumn"]:nth-child(3) button[kind="primary"], .st-key-country_cards div[data-testid="column"]:nth-child(3) button[kind="primary"] { background: linear-gradient(135deg, #d52b1e, #ff8a80); }
+.tap-hint { text-align: center; padding: 14px; margin: 8px 0 14px; border-radius: 18px; background: #fff; border: 2px dashed #b4e08f; color: #1f5d33; font-weight: 700; animation: rise .5s ease both; }
+.cpanel { position: relative; overflow: hidden; border-radius: 26px; padding: 22px 24px; min-height: 150px; color: #fff; margin: 10px 0 12px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.18); animation: rise .5s ease both; }
+.cp-title { position: relative; z-index: 2; font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 2rem; text-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.cp-sub { position: relative; z-index: 2; font-weight: 700; text-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.fx { position: absolute; bottom: -40px; font-size: 1.9rem; opacity: 0; animation: drift 7s linear infinite; z-index: 1; }
+@keyframes drift { 0% { transform: translateY(0) rotate(0); opacity: 0; } 12% { opacity: .95; } 88% { opacity: .95; } 100% { transform: translateY(-230px) rotate(25deg); opacity: 0; } }
+.tractor { position: absolute; bottom: 4px; left: -60px; font-size: 2.3rem; z-index: 3; animation: drive 9s linear infinite; }
+@keyframes drive { from { left: -60px; } to { left: 105%; } }
+.fact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 8px; }
+.fact { background: #fff; border-radius: 18px; padding: 12px 14px; border: 2px solid #dff2cc; box-shadow: 0 5px 14px rgba(31,93,51,.07);
+  animation: rise .5s ease both; transition: transform .2s ease; }
+.fact:hover { transform: translateY(-4px) rotate(-.6deg); }
+.fact-i { font-size: 1.8rem; } .fact b { display: block; color: #1f5d33; } .fact span { color: #36463b; font-size: .95rem; }
+.strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin: 6px 0 10px; }
+.mcell { text-align: center; background: #fff; border: 2px solid #e1f1d1; border-radius: 12px; padding: 4px 0; transition: transform .2s ease; }
+.mcell small { display: block; font-weight: 800; color: #5b7a64; font-size: .68rem; } .mcell span { font-size: 1.1rem; }
+.mcell.on { background: linear-gradient(135deg, #fff2b8, #d6f3b5); border-color: #f2c94c; transform: scale(1.18); box-shadow: 0 6px 12px rgba(242,201,76,.5); }
+.season-card { background: #fff; border-radius: 20px; padding: 14px 18px; border-left: 8px solid #6cc24a; box-shadow: 0 6px 16px rgba(31,93,51,.08); animation: rise .45s ease both; }
+.phase { font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 1.15rem; color: #1f5d33; margin-bottom: 6px; }
+.crop-chip { display: inline-block; margin: 3px 6px 3px 0; padding: 5px 12px; border-radius: 999px; background: #eaf8d9; border: 1px solid #bfe3a0;
+  font-weight: 700; color: #1f5d33; animation: pop .4s ease both; }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.zone-card { background: #fff; border-radius: 20px; padding: 14px 18px; border-left: 8px solid #4aa8e0; box-shadow: 0 6px 16px rgba(18,66,94,.08); margin-bottom: 8px; animation: rise .45s ease both; }
+.zone-h { font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 1.15rem; color: #12425e; } .zone-r { color: #4a6a7d; font-weight: 700; margin-bottom: 4px; }
+@media (max-width: 640px) { .strip { grid-template-columns: repeat(6, 1fr); } .cp-title { font-size: 1.6rem; } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 640px) { .hero-title { font-size: 1.6rem; } .rec-icon { flex-basis: 44px; height: 44px; font-size: 1.5rem; } }
 </style>
@@ -277,7 +316,7 @@ HERO_HTML = """
   <span class="float" style="left:90%;top:8%;animation-delay:2s">🚜</span><span class="float" style="left:48%;top:62%;animation-delay:3s">💧</span>
   <div class="hero-title">🌾 Smart Farming Assistant</div>
   <div class="hero-sub">Simple, local farming advice with a reason for every suggestion.</div>
-  <span class="chip">🇮🇳 India</span><span class="chip">🇬🇭 Ghana</span><span class="chip">🇨🇦 Canada</span>
+  <div class="hero-hint">👇 Tap your country below to explore its crops, climate and farming zones</div>
 </div>
 """
 
@@ -449,6 +488,8 @@ def apply_example(name: str) -> None:
 
 
 ICON_KEYWORDS = [
+    (("peach",), "🍑"), (("apple",), "🍎"), (("berr",), "🍓"), (("maple",), "🍁"), (("garlic",), "🧄"), (("cocoa",), "🍫"),
+    (("melon",), "🍉"), (("cucumber",), "🥒"), (("sugarcane",), "🎋"), (("hay", "fodder"), "🌿"), (("grain",), "🌾"),
     (("maize", "corn"), "🌽"), (("wheat", "rice", "millet", "sorghum", "barley", "oat", "cereal"), "🌾"),
     (("bean", "gram", "pea", "lentil", "groundnut", "peanut", "legume", "soy", "cowpea"), "🫘"),
     (("tomato",), "🍅"), (("potato", "cassava", "yam", "tuber"), "🥔"), (("onion",), "🧅"),
@@ -482,6 +523,219 @@ def show_mascot(slot, state: str, message: str | None = None) -> None:
         except Exception:
             st.markdown(f"### 🌱 {esc(text)}")
 
+
+# --------------------------------------------------------------------------- #
+# Country explorer: climate, topography, crop calendar and farming zones
+# General guide only; local conditions vary, so advice still ends with "confirm locally".
+# --------------------------------------------------------------------------- #
+COUNTRY_INFO = {
+    "India": {
+        "flag": "🇮🇳", "tagline": "Monsoon rains, mighty plains and three crop seasons",
+        "grad": "linear-gradient(120deg,#ff9933,#f0b64a 50%,#138808)",
+        "fx": ["🌾", "🥭", "🌶️", "🐄", "🚜", "🌴", "🍚", "☀️"],
+        "facts": [
+            ("⛰️", "Himalayas (north)", "Cool hills with terraced farms and a short growing season."),
+            ("🌾", "Indo-Gangetic plains", "Flat, fertile land watered by rivers and canals, the heartland for wheat and rice."),
+            ("🏜️", "Thar desert (north-west)", "Dry, sandy soils with little rain, where hardy crops like pearl millet do well."),
+            ("🌧️", "Monsoon", "Most of the yearly rain arrives June to September and drives the Kharif season."),
+        ],
+    },
+    "Ghana": {
+        "flag": "🇬🇭", "tagline": "Rain-fed farms from the forest to the savannah",
+        "grad": "linear-gradient(120deg,#ce1126,#e8b923 50%,#006b3f)",
+        "fx": ["🌽", "🍠", "🥥", "🍌", "🚜", "🌴", "🥜", "☀️"],
+        "facts": [
+            ("🏖️", "Coastal savannah", "Flat, drier grassland near the sea, good for cassava, maize and vegetables."),
+            ("🌳", "Forest belt", "Warm, rainy and fertile, home to cocoa, plantain, cocoyam and cassava."),
+            ("☀️", "Northern savannah", "Open flat land with one rainy season, suited to sorghum, millet, groundnut and yam."),
+            ("🌧️", "Rainy seasons", "The south has a major and a minor rainy season, the north has one. Dry harmattan winds blow from about December."),
+        ],
+    },
+    "Canada": {
+        "flag": "🇨🇦", "tagline": "Big prairies, short summers, smart timing",
+        "grad": "linear-gradient(120deg,#d52b1e,#f08a7e 55%,#8ec5e8)",
+        "fx": ["🌾", "🚜", "🌻", "🍁", "🌽", "❄️", "🍎", "🛻"],
+        "facts": [
+            ("🌾", "The Prairies", "Wide, flat plains with deep fertile soil, big on wheat, canola, barley and lentils."),
+            ("🏞️", "Great Lakes and St. Lawrence lowlands", "Milder and wetter, good for corn, soybeans, vegetables and orchards."),
+            ("🏔️", "BC valleys and the Rockies", "Mountains with sunny valleys full of orchards, grapes and berries."),
+            ("❄️", "Short growing season", "Roughly May to September, so timing around spring and autumn frost matters."),
+        ],
+    },
+}
+
+# Month by month: (icon, phase, crops, tip). Index 0 = January.
+MONTHLY = {
+    "India": [
+        ("🌿", "Rabi crops growing", ["Wheat", "Mustard", "Chickpea", "Peas", "Potato"], "Irrigate wheat at key growth stages and protect crops from frost in the north."),
+        ("🌿", "Rabi crops maturing", ["Wheat", "Mustard", "Chickpea", "Sugarcane (planting)"], "Watch for aphids on mustard and prepare land for summer vegetables."),
+        ("🌾", "Rabi harvest begins, Zaid sowing", ["Mustard (harvest)", "Wheat (harvest begins)", "Watermelon", "Cucumber", "Moong"], "Harvest when grain is dry and sow quick summer crops where irrigation is available."),
+        ("🌾", "Wheat harvest and Zaid crops", ["Wheat (harvest)", "Watermelon", "Muskmelon", "Moong", "Fodder"], "Store grain dry. Summer crops need regular water in the heat."),
+        ("☀️", "Hot season, land preparation", ["Moong", "Watermelon", "Fodder", "Vegetables (irrigated)"], "Deep summer ploughing helps with pests and stores monsoon rain. Prepare rice nurseries."),
+        ("🌱", "Monsoon arrives, Kharif sowing", ["Rice (nursery)", "Cotton", "Maize", "Soybean", "Groundnut"], "Sow after good monsoon rain, not before. Use certified seed."),
+        ("🌱", "Kharif sowing and transplanting", ["Rice", "Pearl millet (bajra)", "Sorghum (jowar)", "Pigeon pea (tur)", "Moong", "Soybean"], "Transplant rice seedlings and keep dryland fields drained of standing water."),
+        ("🌿", "Kharif crops growing", ["Rice", "Cotton", "Maize", "Pearl millet (bajra)", "Pigeon pea (tur)", "Vegetables"], "Weed early and scout for pests. In dry western areas, short-duration crops like moong and cluster bean suit the monsoon."),
+        ("🌿", "Kharif crops maturing", ["Rice", "Cotton", "Soybean", "Groundnut", "Maize"], "Drain fields before harvest and plan Rabi land preparation."),
+        ("🌾", "Kharif harvest, early Rabi sowing", ["Rice (harvest)", "Cotton (picking)", "Mustard", "Chickpea", "Lentil"], "Harvest at the right moisture and start Rabi sowing once the soil has enough moisture."),
+        ("🌱", "Rabi sowing", ["Wheat", "Barley", "Peas", "Chickpea", "Mustard", "Potato"], "Sow wheat in the recommended window for your area. Late sowing can lower yield."),
+        ("🌿", "Rabi crops in early growth", ["Wheat", "Mustard", "Chickpea", "Peas", "Vegetables"], "Give the first irrigation and weeding, and protect young crops from frost in the north."),
+    ],
+    "Ghana": [
+        ("🌬️", "Dry harmattan season", ["Vegetables (irrigated)", "Tomato", "Pepper", "Okra", "Cassava (growing)"], "Dusty dry winds: irrigate vegetable beds, mulch, and keep grain stores dry."),
+        ("🧹", "Land preparation", ["Yam (early planting)", "Vegetables (irrigated)", "Cassava"], "Clear and prepare land ahead of the major rains."),
+        ("🌱", "Major season starts in the south", ["Maize", "Cassava", "Yam", "Plantain", "Vegetables"], "Plant when rains are steady, not after the first showers."),
+        ("🌱", "Major season planting (south)", ["Maize", "Cassava", "Plantain", "Cocoyam", "Tomato", "Okra"], "Plant on time with good spacing so crops get through the mid-year dry spell."),
+        ("🌧️", "Planting continues, northern rains start", ["Maize", "Cassava", "Sorghum", "Millet", "Groundnut (late May)"], "In the north, wait for steady rains before sowing."),
+        ("🌱", "Northern planting season", ["Sorghum", "Millet", "Groundnut", "Cowpea", "Rice", "Soybean", "Maize"], "Weed early and apply fertiliser according to local extension advice."),
+        ("🌿", "Crops growing, weeding time", ["Maize", "Cassava", "Sorghum", "Millet", "Yam", "Rice"], "Weed and scout maize for fall armyworm."),
+        ("🌤️", "Short dry spell in the south", ["Maize", "Cassava", "Yam", "Rice (north)", "Vegetables"], "Mulch to hold moisture and prepare land for the minor season."),
+        ("🌱", "Minor season planting (south)", ["Maize", "Cowpea", "Tomato", "Okra", "Vegetables"], "Choose quick-maturing varieties because the minor rains are shorter."),
+        ("🌾", "Harvest starts in the north", ["Millet", "Maize (early)", "Groundnut", "Cowpea", "Rice", "Cocoa (main crop)"], "Dry grain well before storage to prevent mould."),
+        ("🌾", "Main harvest in the north", ["Sorghum", "Millet", "Rice", "Groundnut", "Yam", "Cocoa (main crop)"], "Use well-dried grain and good storage to cut losses."),
+        ("🌬️", "Harmattan begins, drying and storing", ["Maize (minor season)", "Cassava", "Yam", "Cocoa", "Vegetables (irrigated)"], "Protect stored grain, and start dry-season vegetable beds if you have water."),
+    ],
+    "Canada": [
+        ("❄️", "Winter rest and planning", ["Seed orders", "Crop rotation plan", "Machinery service"], "Test saved seed, plan rotations and service machinery."),
+        ("❄️", "Winter: plan and prepare", ["Pepper (indoor start)", "Onion (indoor start)", "Seed orders"], "Start slow crops indoors late in winter and book inputs early."),
+        ("🍁", "Maple sap and indoor seedlings", ["Maple syrup", "Tomato (indoor start)", "Pepper (indoor start)"], "Sap runs when days are above freezing and nights below. Start seedlings indoors."),
+        ("🌱", "Soil thaws, field preparation", ["Spring wheat (late April)", "Peas", "Oats", "Potato (late April)"], "Wait for soil to warm and drain before seeding, and watch late frost forecasts."),
+        ("🌱", "Main seeding season", ["Wheat", "Canola", "Barley", "Oats", "Corn", "Soybean", "Potato"], "Seed after the last hard frost for your area. Transplant tender vegetables once frost risk passes."),
+        ("🌿", "Crops emerging and growing", ["Canola", "Wheat", "Corn", "Soybean", "Strawberries (harvest)", "Hay (first cut)"], "Scout fields for weeds and pests, and harvest early strawberries in southern areas."),
+        ("🌸", "Flowering and growth", ["Canola (flowering)", "Wheat", "Corn", "Berries (harvest)", "Hay"], "Water stress at flowering hurts yield, so irrigate where possible."),
+        ("🌾", "Early harvest", ["Winter wheat", "Peas", "Lentil", "Spring wheat", "Peaches", "Early apples"], "Harvest when moisture is right and dry grain before storage."),
+        ("🌾", "Main harvest", ["Wheat", "Canola", "Barley", "Corn (silage)", "Apples", "Potatoes"], "Watch for the first frost. Sow winter wheat where it suits your area."),
+        ("🍎", "Late harvest and fall work", ["Corn", "Soybean", "Potatoes", "Apples", "Garlic (planting)"], "Finish harvest before hard frost and plant garlic for next year."),
+        ("🍂", "Fall clean-up and storage", ["Stored grain", "Stored potatoes", "Winter wheat (established)"], "Check stored grain moisture and winterise machinery."),
+        ("❄️", "Winter rest", ["Seed orders", "Crop plan", "Record keeping"], "Review the year, update records and plan inputs for spring."),
+    ],
+}
+
+# Farming zones: name, icon, example regions, description, usual crops, region to put in the form
+ZONES = {
+    "India": [
+        {"name": "Northern plains", "emoji": "🌾", "regions": "Punjab, Haryana, Uttar Pradesh", "example": "Punjab",
+         "desc": "Flat, fertile Indo-Gangetic land with hot summers, cool winters and canal or tube-well irrigation.",
+         "crops": ["Wheat", "Rice", "Sugarcane", "Mustard", "Potato"]},
+        {"name": "Western dry lands and Gujarat", "emoji": "🏜️", "regions": "Rajasthan, Gujarat", "example": "Rajasthan",
+         "desc": "Dry to semi-arid with low, uneven rainfall and sandy to light soils. Hardy, drought-tolerant crops do best.",
+         "crops": ["Pearl millet (bajra)", "Cluster bean", "Moong", "Mustard", "Cumin", "Groundnut", "Cotton"]},
+        {"name": "Deccan plateau", "emoji": "🪨", "regions": "Maharashtra, Karnataka, Madhya Pradesh", "example": "Maharashtra",
+         "desc": "Rain-fed uplands with many black cotton soils that hold water well.",
+         "crops": ["Cotton", "Soybean", "Sorghum (jowar)", "Pigeon pea (tur)", "Chickpea", "Sugarcane (irrigated)"]},
+        {"name": "Eastern and southern coasts", "emoji": "🌴", "regions": "West Bengal, Odisha, Tamil Nadu, Kerala", "example": "Tamil Nadu",
+         "desc": "Warm, humid and rainy with river deltas and coastal plains.",
+         "crops": ["Rice", "Coconut", "Banana", "Spices", "Jute"]},
+        {"name": "Himalayan hills", "emoji": "⛰️", "regions": "Himachal Pradesh, Uttarakhand, Jammu and Kashmir", "example": "Himachal Pradesh",
+         "desc": "Cool, hilly terraced land with a short growing season.",
+         "crops": ["Apples", "Potato", "Maize", "Barley", "Kidney bean (rajma)"]},
+    ],
+    "Ghana": [
+        {"name": "Coastal savannah", "emoji": "🏖️", "regions": "Greater Accra, coastal Volta", "example": "Greater Accra",
+         "desc": "Flat and relatively dry grassland near the coast, so water management matters.",
+         "crops": ["Cassava", "Maize", "Tomato", "Pepper", "Vegetables"]},
+        {"name": "Forest belt", "emoji": "🌳", "regions": "Ashanti, Western, Eastern", "example": "Ashanti",
+         "desc": "Rainy and fertile with two rainy seasons, the main area for tree crops.",
+         "crops": ["Cocoa", "Plantain", "Cocoyam", "Cassava", "Maize", "Oil palm"]},
+        {"name": "Transition zone", "emoji": "🍠", "regions": "Bono, Bono East, Ahafo", "example": "Bono East",
+         "desc": "Between forest and savannah, with good conditions for staple food crops.",
+         "crops": ["Yam", "Maize", "Cassava", "Cashew", "Groundnut"]},
+        {"name": "Northern savannah", "emoji": "☀️", "regions": "Northern, Upper East, Upper West", "example": "Northern Region",
+         "desc": "Open, flat land with a single rainy season followed by a long dry spell.",
+         "crops": ["Sorghum", "Millet", "Maize", "Rice", "Groundnut", "Cowpea", "Soybean", "Yam"]},
+    ],
+    "Canada": [
+        {"name": "The Prairies", "emoji": "🌾", "regions": "Alberta, Saskatchewan, Manitoba", "example": "Alberta",
+         "desc": "Flat to rolling land with fertile dark soils, cold winters and warm, fairly dry summers.",
+         "crops": ["Wheat", "Canola", "Barley", "Oats", "Peas", "Lentil", "Flax"]},
+        {"name": "Southern Ontario and Quebec", "emoji": "🌽", "regions": "Ontario, Quebec", "example": "Ontario",
+         "desc": "Lowlands near the Great Lakes and St. Lawrence River with a longer, milder, wetter season.",
+         "crops": ["Corn", "Soybean", "Winter wheat", "Vegetables", "Apples", "Grapes", "Maple syrup"]},
+        {"name": "British Columbia valleys", "emoji": "🍒", "regions": "Okanagan, Fraser Valley", "example": "British Columbia",
+         "desc": "A mild coast and sunny interior valleys that suit fruit and berries.",
+         "crops": ["Apples", "Cherries", "Grapes", "Blueberries", "Vegetables"]},
+        {"name": "Atlantic provinces", "emoji": "🥔", "regions": "Prince Edward Island, Nova Scotia, New Brunswick", "example": "Prince Edward Island",
+         "desc": "Cool, maritime climate with sandy loam soils.",
+         "crops": ["Potatoes", "Blueberries", "Apples", "Hay"]},
+    ],
+}
+FORM_DEFAULTS["explore_month"] = MONTHS[datetime.now().month - 1]
+st.session_state.setdefault("explore_month", FORM_DEFAULTS["explore_month"])
+
+
+def pick_country(name: str) -> None:
+    """Country card clicked: open its panel and prefill the form."""
+    if st.session_state.get("f_country") != name:
+        st.session_state["f_region"] = ""
+    st.session_state["focus"] = name
+    st.session_state["f_country"] = name
+
+
+def use_zone(country: str, region: str, month: str, run_now: bool) -> None:
+    """Zone button clicked: prefill the form, and optionally run the AI straight away."""
+    st.session_state.update({"focus": country, "f_country": country, "f_region": region, "f_month": month,
+                             "f_stage": CROP_STAGES[0], "f_crop": ""})
+    if run_now:
+        st.session_state["auto_run"] = True
+
+
+def chips_html(crops: list[str]) -> str:
+    return "".join(
+        f'<span class="crop-chip" style="animation-delay:{k * 0.07:.2f}s">{icon_for(c)} {esc(c)}</span>'
+        for k, c in enumerate(crops)
+    )
+
+
+def render_country_panel(country: str) -> None:
+    info = COUNTRY_INFO[country]
+    n = len(info["fx"])
+    fx = "".join(
+        f'<span class="fx" style="left:{int((i + 0.5) * 100 / n)}%;animation-delay:{i * 0.8:.1f}s">{e}</span>'
+        for i, e in enumerate(info["fx"])
+    )
+    st.markdown(
+        f'<div class="cpanel" style="background:{info["grad"]}">{fx}<span class="tractor">🚜</span>'
+        f'<div class="cp-title">{info["flag"]} {esc(country)}</div><div class="cp-sub">{esc(info["tagline"])}</div></div>',
+        unsafe_allow_html=True,
+    )
+    facts = "".join(
+        f'<div class="fact" style="animation-delay:{i * 0.1:.1f}s"><div class="fact-i">{ic}</div><b>{esc(t)}</b><span>{esc(x)}</span></div>'
+        for i, (ic, t, x) in enumerate(info["facts"])
+    )
+    st.markdown('<div class="sec">🧭 Land and climate</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="fact-grid">{facts}</div>', unsafe_allow_html=True)
+
+    st.markdown('<div class="sec">📅 What grows when? Slide to pick a month</div>', unsafe_allow_html=True)
+    month = st.select_slider("Month", options=MONTHS, key="explore_month", label_visibility="collapsed")
+    idx = MONTHS.index(month)
+    icon, phase, crops, tip = MONTHLY[country][idx]
+    strip = "".join(
+        f'<div class="mcell{" on" if j == idx else ""}"><small>{MONTHS[j][:3]}</small><span>{MONTHLY[country][j][0]}</span></div>'
+        for j in range(12)
+    )
+    st.markdown(
+        f'<div class="strip">{strip}</div><div class="season-card"><div class="phase">{icon} {esc(month)}: {esc(phase)}</div>'
+        f'<div>{chips_html(crops)}</div><p>💡 {esc(tip)}</p></div>',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown('<div class="sec">🗺️ Farming zones</div>', unsafe_allow_html=True)
+    zones = ZONES[country]
+    labels = [f"{z['emoji']} {z['name']}" for z in zones]
+    choice = st.selectbox("Pick a zone", labels, key=f"zone_{country}", label_visibility="collapsed")
+    zi = labels.index(choice)
+    z = zones[zi]
+    st.markdown(
+        f'<div class="zone-card"><div class="zone-h">{z["emoji"]} {esc(z["name"])}</div>'
+        f'<div class="zone-r">📍 {esc(z["regions"])}</div><p>{esc(z["desc"])}</p><div>{chips_html(z["crops"])}</div></div>',
+        unsafe_allow_html=True,
+    )
+    b1, b2 = st.columns(2)
+    b1.button(f"📝 Use {z['example']} in the form", key=f"use_{country}_{zi}", on_click=use_zone,
+              args=(country, z["example"], month, False))
+    b2.button(f"✨ AI advice for {z['example']} in {month}", key=f"ai_{country}_{zi}", on_click=use_zone,
+              args=(country, z["example"], month, True))
+    st.caption("General guide only. Conditions change by district, so always confirm with your local agriculture office.")
+
 # --------------------------------------------------------------------------- #
 # Sidebar: settings
 # --------------------------------------------------------------------------- #
@@ -510,12 +764,31 @@ st.sidebar.caption("AI advice can be wrong. Always confirm with a local agricult
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 st.markdown(HERO_HTML, unsafe_allow_html=True)
 
+try:
+    cards_box = st.container(key="country_cards")
+except TypeError:  # very old Streamlit
+    cards_box = st.container()
+with cards_box:
+    card_cols = st.columns(3)
+    for col, cname in zip(card_cols, COUNTRY_INFO):
+        col.button(f"{COUNTRY_INFO[cname]['flag']} {cname}", key=f"pick_{cname}", on_click=pick_country, args=(cname,),
+                   type="primary" if st.session_state.get("focus") == cname else "secondary")
+
+focus = st.session_state.get("focus")
+if focus:
+    render_country_panel(focus)
+else:
+    st.markdown('<div class="tap-hint">👆 Tap India, Ghana or Canada to explore its crops, climate and farming zones</div>',
+                unsafe_allow_html=True)
+
 tab_advice, tab_monitor = st.tabs(["🌱 Get advice", "📊 Usage and feedback"])
 
 with tab_advice:
     mascot_slot = st.empty()
     if "advice" in st.session_state:
         show_mascot(mascot_slot, "thanks" if st.session_state.get("feedback_saved") else "happy")
+    elif focus:
+        show_mascot(mascot_slot, "idle", f"Great choice, {focus}! 🌾 Explore its crops above, then ask me for advice.")
     else:
         show_mascot(mascot_slot, "idle")
 
@@ -549,7 +822,8 @@ with tab_advice:
         )
         submitted = st.form_submit_button("🌾 Get farming advice", type="primary")
 
-    if submitted:
+    run_now = submitted or st.session_state.pop("auto_run", False)
+    if run_now:
         now = time.time()
         if not api_key:
             st.error("Please add your Gemini API key in the sidebar (or in Streamlit secrets).")
@@ -575,6 +849,7 @@ with tab_advice:
                 st.session_state["inputs"] = inputs
                 st.session_state["settings"] = {"model": model_name, "temperature": temperature}
                 st.session_state["feedback_saved"] = False
+                st.session_state["scroll_next"] = True
                 show_mascot(mascot_slot, "happy")
                 st.toast("Your advice is ready!", icon="🌾")
             except Exception as exc:  # network, quota, invalid key, bad JSON...
@@ -598,9 +873,25 @@ with tab_advice:
     if "advice" in st.session_state:
         advice = st.session_state["advice"]
         inputs = st.session_state["inputs"]
+        st.markdown('<div id="advice-anchor"></div>', unsafe_allow_html=True)
         st.markdown(f'<div class="sec">🌾 Advice for {esc(inputs["region"])}, {esc(inputs["country"])} ({esc(inputs["month"])})</div>', unsafe_allow_html=True)
         render_advice(advice)
-        st.download_button("⬇️ Download this advice (.txt)", advice_to_text(advice, inputs), file_name="farming_advice.txt")
+        share_text = advice_to_text(advice, inputs)
+        d1, d2 = st.columns(2)
+        d1.download_button("⬇️ Download this advice (.txt)", share_text, file_name="farming_advice.txt")
+        try:
+            d2.link_button("📲 Share on WhatsApp", "https://wa.me/?text=" + urllib.parse.quote(share_text[:1500]))
+        except Exception:
+            pass
+        if st.session_state.pop("scroll_next", False) and components is not None:
+            try:
+                components.html(
+                    "<script>setTimeout(function(){try{var e=window.parent.document.getElementById('advice-anchor');"
+                    "if(e){e.scrollIntoView({behavior:'smooth',block:'start'});}}catch(err){}},700);</script>",
+                    height=0,
+                )
+            except Exception:
+                pass
 
         st.markdown('<div class="sec">⭐ Rate this answer</div>', unsafe_allow_html=True)
         st.caption("Tick every statement that is true. This helps AgroNova improve the assistant.")

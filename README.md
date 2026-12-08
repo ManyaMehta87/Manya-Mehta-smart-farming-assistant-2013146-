@@ -20,6 +20,10 @@ A Streamlit web app that gives farmers in **India, Ghana and Canada** simple, re
    Colourful animated advice cards, one-tap example farms, a download button and the **feedback checklist** complete the interface.
 5. A **Usage and feedback** tab shows request counts, success rate, response time and checklist pass rates.
 
+## Country explorer
+Three tappable cards (India, Ghana, Canada) open an animated panel for that country: terrain and climate facts, a month-by-month "what grows when" calendar, farming zones with typical crops, and one-tap buttons that fill the form or ask Gemini for advice for that zone and month.
+Results can be downloaded or shared on WhatsApp.
+
 ## Screenshots
 > Add your screenshots to a `screenshots/` folder and update the file names below.
 
