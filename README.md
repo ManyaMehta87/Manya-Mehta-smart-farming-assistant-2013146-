@@ -2,9 +2,9 @@
 
 A Streamlit web app that gives farmers in **India, Ghana and Canada** simple, region-specific farming advice using the **Gemini API**, with a short reason ("why") for every suggestion.
 
-**Live app:** `PASTE YOUR STREAMLIT URL HERE`
+**Live app:** `https://manyamehtaagronovafarming.streamlit.app/`
 **Course:** Generative AI - FA 2 (Web App Building, API Integration, Deployment)
-**Team / Student:** `YOUR NAME`
+**Team / Student:** `Manya Mehta` 
 
 ---
 
