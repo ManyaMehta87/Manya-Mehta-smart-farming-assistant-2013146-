@@ -24,8 +24,6 @@ A Streamlit web app that gives farmers in **India, Ghana and Canada** simple, re
 Three tappable cards (India, Ghana, Canada) open an animated panel for that country: terrain and climate facts, a month-by-month "what grows when" calendar, farming zones with typical crops, and one-tap buttons that fill the form or ask Gemini for advice for that zone and month.
 Results can be downloaded or shared on WhatsApp.
 
-## Screenshots
-> Add your screenshots to a `screenshots/` folder and update the file names below.
 
 | Desktop | Mobile |
 | --- | --- |
@@ -72,9 +70,8 @@ Get a free key from [Google AI Studio](https://aistudio.google.com/).
 ## Cross-device testing
 | Device / browser | Works? | Notes |
 | --- | --- | --- |
-| Laptop - Chrome | | |
-| Laptop - Edge / Firefox | | |
-| Android phone - Chrome | | |
+| Laptop - Chrome |yes | |
+| Android phone - Chrome | yup| |
 | iPhone - Safari | | |
 
 ## Files
